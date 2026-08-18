@@ -1,0 +1,154 @@
+[
+  {
+    "route": "/",
+    "name": "Home",
+    "title": "Virkab Media - Premium Influencer & Creative Marketing Agency",
+    "description": "Virkab Media is a premium influencer marketing and creative marketing agency helping brands grow through influencer marketing, paid performance, and creative content.",
+    "rootClass": "framer-V7F88 framer-9S855 framer-LjgO7 framer-XpmD2 framer-Xpj46 framer-nW0hK framer-72rtr7",
+    "file": "./generated/pages/HomeContent.jsx"
+  },
+  {
+    "route": "/about-us",
+    "name": "AboutUs",
+    "title": "About us",
+    "description": "Virkab Media is a premium influencer marketing and creative marketing agency helping brands grow through influencer marketing, paid performance, and creative content.",
+    "rootClass": "framer-jchn7 framer-frPLY framer-XpmD2 framer-Xpj46 framer-kym8yd",
+    "file": "./generated/pages/AboutUsContent.jsx"
+  },
+  {
+    "route": "/projects",
+    "name": "Projects",
+    "title": "Projects",
+    "description": "Virkab Media is a premium influencer marketing and creative marketing agency helping brands grow through influencer marketing, paid performance, and creative content.",
+    "rootClass": "framer-GYtDL framer-frPLY framer-XpmD2 framer-m7uc2",
+    "file": "./generated/pages/ProjectsContent.jsx"
+  },
+  {
+    "route": "/blog",
+    "name": "Blog",
+    "title": "Blog",
+    "description": "Virkab Media is a premium influencer marketing and creative marketing agency helping brands grow through influencer marketing, paid performance, and creative content.",
+    "rootClass": "framer-IyZVZ framer-frPLY framer-XpmD2 framer-xdpmxj",
+    "file": "./generated/pages/BlogContent.jsx"
+  },
+  {
+    "route": "/contact",
+    "name": "Contact",
+    "title": "Contact",
+    "description": "Virkab Media is a premium influencer marketing and creative marketing agency helping brands grow through influencer marketing, paid performance, and creative content.",
+    "rootClass": "framer-rgDIB framer-frPLY framer-XpmD2 framer-LjgO7 framer-Stgiz framer-8c887 framer-Gu0MN framer-Xpj46 framer-cizfsn",
+    "file": "./generated/pages/ContactContent.jsx"
+  },
+  {
+    "route": "/legal/privacy-policy",
+    "name": "PrivacyPolicy",
+    "title": "Privacy Policy",
+    "description": "Virkab Media is a premium influencer marketing and creative marketing agency helping brands grow through influencer marketing, paid performance, and creative content.",
+    "rootClass": "framer-V1WNS framer-frPLY framer-LjgO7 framer-emUS0 framer-nW0hK framer-Stgiz framer-oVaau framer-ol20P framer-XpmD2 framer-Gu0MN framer-1bswft0",
+    "file": "./generated/pages/PrivacyPolicyContent.jsx"
+  },
+  {
+    "route": "/legal/terms-of-service",
+    "name": "TermsOfService",
+    "title": "Terms of Service",
+    "description": "Virkab Media is a premium influencer marketing and creative marketing agency helping brands grow through influencer marketing, paid performance, and creative content.",
+    "rootClass": "framer-V1WNS framer-frPLY framer-LjgO7 framer-emUS0 framer-nW0hK framer-Stgiz framer-oVaau framer-ol20P framer-XpmD2 framer-Gu0MN framer-1bswft0",
+    "file": "./generated/pages/TermsOfServiceContent.jsx"
+  },
+  {
+    "route": "/projects/bima",
+    "name": "ProjectBima",
+    "title": "AI Automation Tool",
+    "description": "Virkab Media is a premium influencer marketing and creative marketing agency helping brands grow through influencer marketing, paid performance, and creative content.",
+    "rootClass": "framer-Pi4e5 framer-9S855 framer-LjgO7 framer-ol20P framer-Xpj46 framer-XpmD2 framer-nW0hK framer-UTPM9 framer-1ycjp9n",
+    "file": "./generated/pages/ProjectBimaContent.jsx"
+  },
+  {
+    "route": "/projects/kresna",
+    "name": "ProjectKresna",
+    "title": "B2B SaaS Platform",
+    "description": "Virkab Media is a premium influencer marketing and creative marketing agency helping brands grow through influencer marketing, paid performance, and creative content.",
+    "rootClass": "framer-Pi4e5 framer-9S855 framer-LjgO7 framer-ol20P framer-Xpj46 framer-XpmD2 framer-nW0hK framer-UTPM9 framer-1ycjp9n",
+    "file": "./generated/pages/ProjectKresnaContent.jsx"
+  },
+  {
+    "route": "/projects/mandala",
+    "name": "ProjectMandala",
+    "title": "Brand Strategy Studio",
+    "description": "Virkab Media is a premium influencer marketing and creative marketing agency helping brands grow through influencer marketing, paid performance, and creative content.",
+    "rootClass": "framer-Pi4e5 framer-9S855 framer-LjgO7 framer-ol20P framer-Xpj46 framer-XpmD2 framer-nW0hK framer-UTPM9 framer-1ycjp9n",
+    "file": "./generated/pages/ProjectMandalaContent.jsx"
+  },
+  {
+    "route": "/projects/pandawa",
+    "name": "ProjectPandawa",
+    "title": "AI Writing Tool",
+    "description": "Virkab Media is a premium influencer marketing and creative marketing agency helping brands grow through influencer marketing, paid performance, and creative content.",
+    "rootClass": "framer-Pi4e5 framer-9S855 framer-LjgO7 framer-ol20P framer-Xpj46 framer-XpmD2 framer-nW0hK framer-UTPM9 framer-1ycjp9n",
+    "file": "./generated/pages/ProjectPandawaContent.jsx"
+  },
+  {
+    "route": "/projects/rama",
+    "name": "ProjectRama",
+    "title": "Lifestyle Brand",
+    "description": "Virkab Media is a premium influencer marketing and creative marketing agency helping brands grow through influencer marketing, paid performance, and creative content.",
+    "rootClass": "framer-Pi4e5 framer-9S855 framer-LjgO7 framer-ol20P framer-Xpj46 framer-XpmD2 framer-nW0hK framer-UTPM9 framer-1ycjp9n",
+    "file": "./generated/pages/ProjectRamaContent.jsx"
+  },
+  {
+    "route": "/projects/sadewa",
+    "name": "ProjectSadewa",
+    "title": "Workflow Automation",
+    "description": "Virkab Media is a premium influencer marketing and creative marketing agency helping brands grow through influencer marketing, paid performance, and creative content.",
+    "rootClass": "framer-Pi4e5 framer-9S855 framer-LjgO7 framer-ol20P framer-Xpj46 framer-XpmD2 framer-nW0hK framer-UTPM9 framer-1ycjp9n",
+    "file": "./generated/pages/ProjectSadewaContent.jsx"
+  },
+  {
+    "route": "/blog/how-a-social-media-agency-helps-brands-grow-faster",
+    "name": "BlogAgencyHelpsBrands",
+    "title": "How a Social Media Agency Helps Brands",
+    "description": "Discover why working with a social media agency helps brands grow faster build trust and stay consistent online.",
+    "rootClass": "framer-91V7F framer-LjgO7 framer-9S855 framer-8c887 framer-ol20P framer-frPLY framer-emUS0 framer-nW0hK framer-Stgiz framer-oVaau framer-XpmD2 framer-Gu0MN framer-Xpj46 framer-1fngorr",
+    "file": "./generated/pages/BlogAgencyHelpsBrandsContent.jsx"
+  },
+  {
+    "route": "/blog/how-podcasts-help-brands-build-trust-on-social-media",
+    "name": "BlogPodcastsBuildTrust",
+    "title": "How Podcasts Help Brands Build Trust",
+    "description": "Learn how social media agencies use podcasts and audio content to build trust share expertise and create deeper connections with audiences.",
+    "rootClass": "framer-91V7F framer-LjgO7 framer-9S855 framer-8c887 framer-ol20P framer-frPLY framer-emUS0 framer-nW0hK framer-Stgiz framer-oVaau framer-XpmD2 framer-Gu0MN framer-Xpj46 framer-1fngorr",
+    "file": "./generated/pages/BlogPodcastsBuildTrustContent.jsx"
+  },
+  {
+    "route": "/blog/turning-social-media-ideas-into-clear-content-plans",
+    "name": "BlogIdeasIntoContentPlans",
+    "title": "Turning Social Media Ideas Into Content Plans",
+    "description": "Discover how social media agencies turn ideas into clear content plans that attract attention build trust and drive growth.",
+    "rootClass": "framer-91V7F framer-LjgO7 framer-9S855 framer-8c887 framer-ol20P framer-frPLY framer-emUS0 framer-nW0hK framer-Stgiz framer-oVaau framer-XpmD2 framer-Gu0MN framer-Xpj46 framer-1fngorr",
+    "file": "./generated/pages/BlogIdeasIntoContentPlansContent.jsx"
+  },
+  {
+    "route": "/blog/why-good-copywriting-matters",
+    "name": "BlogCopywritingMatters",
+    "title": "Why Good Copywriting Matters a Lot",
+    "description": "Learn why strong copywriting is key to social media success and how agencies write captions that get attention and drive action.",
+    "rootClass": "framer-91V7F framer-LjgO7 framer-9S855 framer-8c887 framer-ol20P framer-frPLY framer-emUS0 framer-nW0hK framer-Stgiz framer-oVaau framer-XpmD2 framer-Gu0MN framer-Xpj46 framer-1fngorr",
+    "file": "./generated/pages/BlogCopywritingMattersContent.jsx"
+  },
+  {
+    "route": "/blog/why-great-social-media-is-never-a-one-person-job",
+    "name": "BlogNeverOnePersonJob",
+    "title": "Why Social Media Is Never a One Person Job",
+    "description": "Learn why social media success depends on teamwork and how agency collaboration helps brands grow with clarity and consistency.",
+    "rootClass": "framer-91V7F framer-LjgO7 framer-9S855 framer-8c887 framer-ol20P framer-frPLY framer-emUS0 framer-nW0hK framer-Stgiz framer-oVaau framer-XpmD2 framer-Gu0MN framer-Xpj46 framer-1fngorr",
+    "file": "./generated/pages/BlogNeverOnePersonJobContent.jsx"
+  },
+  {
+    "route": "/blog/why-video-calls-improve-social-media-content-quality",
+    "name": "BlogVideoCallsQuality",
+    "title": "How to Improve Social Media Content Quality",
+    "description": "Learn how social media agencies use video calls and remote collaboration to plan content improve strategy and create better results.",
+    "rootClass": "framer-91V7F framer-LjgO7 framer-9S855 framer-8c887 framer-ol20P framer-frPLY framer-emUS0 framer-nW0hK framer-Stgiz framer-oVaau framer-XpmD2 framer-Gu0MN framer-Xpj46 framer-1fngorr",
+    "file": "./generated/pages/BlogVideoCallsQualityContent.jsx"
+  }
+]

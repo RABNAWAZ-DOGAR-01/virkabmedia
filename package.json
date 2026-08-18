@@ -1,0 +1,30 @@
+{
+  "name": "virkabmedia",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "regenerate": "node scripts/build-all.mjs && node scripts/extract-css.mjs && node scripts/extract-hover-classes.mjs",
+    "verify": "node scripts/verify.mjs .verify-output"
+  },
+  "dependencies": {
+    "lenis": "^1.3.26",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "jsdom": "^29.1.1",
+    "oxlint": "^1.75.0",
+    "playwright": "^1.62.1",
+    "postcss": "^8.5.26",
+    "vite": "^8.2.0"
+  }
+}

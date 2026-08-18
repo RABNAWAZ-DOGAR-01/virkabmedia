@@ -1,0 +1,329 @@
+/* Hand-written app styles — everything Framer's JS runtime would normally
+   drive (the mobile menu panel, the hamburger's open/close morph, the
+   no-backend form feedback) and that has no equivalent in the static
+   export. Keep this separate from the generated Framer stylesheets. */
+
+/* "Book a Call" nav CTA: on hover the generated CSS (from Framer's own
+   `.hover` class rules) correctly repositions `.framer-o764od` via `top`,
+   but its scale+rotate "pop" is Motion-driven with no CSS `.hover`
+   equivalent, so the resting inline `transform: translateY(-50%)` was
+   simply left in place — stacking with the new `top` offset instead of
+   being replaced by it, which shoved the button up out of the header
+   pill's clipped bounds. Values matched off the original mirror's actual
+   hover transform matrix (~scale(1.05) rotate(6deg)). */
+.framer-TaIwK.framer-1sa2ztz .framer-o764od {
+  transition: top 0.25s ease, transform 0.25s ease;
+}
+.framer-TaIwK.framer-v-1sa2ztz:hover .framer-o764od {
+  transform: scale(1.05) rotate(6deg) !important;
+}
+.framer-TaIwK.framer-1sa2ztz {
+  transition: padding 0.25s ease;
+}
+
+/* Hamburger -> X morph. `top: calc(50% - 1px)` matches the converged
+   position Framer's own CSS already defines for this component's open
+   variant (.framer-v-7caep0); the rotation/fade are ours. */
+.framer-0w3Ab .framer-1i5tg5n,
+.framer-0w3Ab .framer-1yz6q39,
+.framer-0w3Ab .framer-1bhvl0q {
+  transition: top 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+/* !important is required here: the generated markup sets `transform: none`
+   as an inline style (see NavPhone.jsx), and inline styles always beat an
+   external stylesheet regardless of selector specificity. */
+.framer-0w3Ab.is-menu-open .framer-1i5tg5n {
+  top: calc(50% - 1px);
+  transform: rotate(45deg) !important;
+}
+.framer-0w3Ab.is-menu-open .framer-1yz6q39 {
+  opacity: 0;
+}
+.framer-0w3Ab.is-menu-open .framer-1bhvl0q {
+  top: calc(50% - 1px);
+  transform: rotate(-45deg) !important;
+}
+
+/* Desktop nav links (Projects/About Us/Blog/Contact): each link swaps a
+   plain white label for a dark label on a white glowing pill on hover — a
+   JS-driven Framer/Motion "while-hover" variant with no static CSS
+   equivalent (verified against the original mirror: its own `.hover`
+   class rules only reposition these three layers, never touch opacity or
+   transform, so the fade/scale/rotate must be driven live by Framer's JS).
+   scripts/lib.mjs's appear-animation neutralization can't tell this
+   apart from a genuine page-load appear animation (both are `opacity:0` +
+   a transform) and bakes all three layers permanently into their *hover*
+   look, which is why every link shows a faint white blur smear at rest.
+   Restore the real resting state (captured off the original mirror) and
+   hand-author the hover reveal/transition, mirroring the original
+   scale+rotate+opacity motion the JS would have driven — `bottom-left`
+   `border-radius` etc are already handled by the generated CSS variant
+   rule (`.framer-OaFgG.framer-v-1s1xu4p.hover`), only opacity/transform
+   are missing. */
+.framer-OaFgG.framer-1s1xu4p .framer-16w8h4c,
+.framer-OaFgG.framer-1s1xu4p .framer-1p914h4 {
+  transition: opacity 0.25s ease, transform 0.25s ease, inset 0.25s ease, width 0.25s ease, height 0.25s ease;
+}
+.framer-OaFgG.framer-1s1xu4p .framer-b0b0hd {
+  transition: opacity 0.2s ease, top 0.25s ease;
+}
+.framer-OaFgG.framer-1s1xu4p .framer-16w8h4c {
+  opacity: 0 !important;
+  transform: scale(0.3) rotate(-35deg) !important;
+}
+.framer-OaFgG.framer-1s1xu4p .framer-1p914h4 {
+  opacity: 0 !important;
+  transform: scale(0.9) rotate(-15deg) !important;
+}
+.framer-OaFgG.framer-v-1s1xu4p:hover .framer-16w8h4c,
+.framer-OaFgG.framer-v-1s1xu4p:hover .framer-1p914h4 {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.framer-OaFgG.framer-v-1s1xu4p:hover .framer-b0b0hd {
+  opacity: 0 !important;
+}
+
+/* Mobile menu panel */
+.app-mobile-menu {
+  position: fixed;
+  top: 84px;
+  left: 20px;
+  right: 20px;
+  z-index: 999;
+  pointer-events: none;
+}
+.app-mobile-menu__panel {
+  background: var(--token-a94a69c8-4eb5-4dba-a2ac-d9b68e8c8b9e, rgb(28, 25, 23));
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(-12px) scale(0.98);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.app-mobile-menu.is-open {
+  pointer-events: auto;
+}
+.app-mobile-menu.is-open .app-mobile-menu__panel {
+  opacity: 1;
+  transform: none;
+}
+
+.app-mobile-menu__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.app-mobile-menu__link {
+  display: block;
+  padding: 12px 4px;
+  color: rgb(255, 255, 255);
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: color 0.2s ease;
+}
+.app-mobile-menu__link:hover {
+  color: var(--token-b9b29e69-e997-4651-b982-7d2578af98ba, rgb(242, 84, 42));
+}
+
+.app-mobile-menu__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.app-mobile-menu__contact-link {
+  color: var(--token-b9b29e69-e997-4651-b982-7d2578af98ba, rgb(242, 84, 42));
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.app-mobile-menu__social {
+  display: flex;
+  gap: 12px;
+}
+
+/* Logos ticker (marquee): useAmbientMotion wraps the original <ul> plus a
+   cloned copy in this track and animates it; translateX(-50%) lands
+   exactly on the boundary between the two (identical) sets, so the loop
+   never shows a seam. Speed is tuned to the original's measured ~10px/s
+   drift at its natural item width, not an exact duration match — Framer
+   drives this by constant *pixel* speed rather than a fixed-duration loop,
+   so a fixed duration is the closest a CSS keyframe loop can get without
+   reading widths at runtime. */
+.app-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  animation: app-ticker-scroll 40s linear infinite;
+}
+.app-ticker-track > ul {
+  flex: none;
+}
+.app-ticker-track > ul + ul {
+  margin-left: 24px; /* matches the ticker's own item gap, so the seam reads as just another gap */
+}
+@keyframes app-ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* "More works" circular loop: a ring of project thumbnails that spins
+   continuously in the original (measured ~6.2deg/s clockwise, i.e. ~58s
+   per revolution) via Framer/Motion; the static export freezes it at
+   rest. translateX(-50%) is the loop's own centering offset (baked into
+   the generated markup) and must be preserved alongside the rotation. */
+@keyframes app-circular-loop-spin {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+.framer-10nok9k {
+  animation: app-circular-loop-spin 58s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-ticker-track {
+    animation: none;
+  }
+  .framer-10nok9k {
+    animation: none;
+  }
+}
+
+/* Footer newsletter "Book a call" button: its trailing icon's resting state
+   in the original is `opacity:0` plus a scale/rotate transform — a
+   hover-triggered pop-in driven entirely by Framer's JS runtime, with no
+   static `.hover` CSS rule of its own (unlike the site's other hover
+   micro-interactions, which do have one and are restored generically via
+   framer-hover-fallback.css). scripts/lib.mjs's appear-animation
+   neutralization can't distinguish this from a genuine page-load appear
+   animation (both are `opacity:0` + a transform) and bakes it permanently
+   visible at full size as an inline style, which inline styles' higher
+   precedence means only `!important` can override. Restore the real hidden
+   resting state and hand-author the hover reveal it never got a CSS
+   equivalent for.
+   Selector match note: `.framer-1b0oebq` is scoped under `.framer-65KkR`
+   (the button component's own class) both here and in the generated CSS,
+   so this only targets this specific button's icon. */
+.framer-65KkR .framer-1b0oebq {
+  opacity: 0 !important;
+  transform: scale(0.2) rotate(-120deg) !important;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.framer-65KkR.framer-v-8z15a8:hover .framer-1b0oebq {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.framer-65KkR .framer-rdj03w,
+.framer-65KkR .framer-1o9qw2d {
+  transition: top 0.25s ease, left 0.25s ease;
+}
+
+/* No-backend form feedback (newsletter + contact forms). useFormEnhancement
+   always inserts this <p> right after the form, even before there's
+   anything to say — left in normal flow it would still claim its 8px
+   top margin plus a share of the parent flex `gap` on every page with a
+   form, permanently adding extra height the original design never had.
+   `:empty` takes it out of flow until real text is set into it. */
+/* Footer nav-pill links and every social-icon button (header, footer,
+   mobile menu all reuse the same component) shift their own padding a few
+   px on hover — restored via framer-hover-fallback.css's `.hover` ->
+   `:hover` mirroring, but that file only mirrors the *declaration*, not a
+   transition, so the shift always snapped instantly. */
+.framer-8Zl5d.framer-2rmzor {
+  transition: padding 0.2s ease;
+}
+.framer-lWhv0.framer-ir74bo {
+  transition: padding 0.2s ease;
+}
+
+/* Every other icon-reveal hover micro-interaction on the site (service/
+   project card corner arrows, testimonial nav arrows, FAQ-style plus/x
+   swaps elsewhere, the "More Works" ring's hover badge, …) follows the
+   same pattern: framer-hover-fallback.css mirrors Framer's `.hover` class
+   rules onto `:hover`, but those rules only ever carry the *end state*
+   (a `top`/`left`/`inset`/`width`/`height` jump, sometimes paired with a
+   `position` flip) — never a transition, because in the original that
+   smoothing came from Framer/Motion's JS, not CSS. Framer's hover-driven
+   layout shifts are consistently small (a handful of px), so one shared
+   transition list covers all of them without needing a bespoke rule per
+   component. `position` itself can't be smoothly interpolated (browsers
+   flip it at the end of the transition regardless), but every numeric
+   property alongside it still animates instead of snapping, which is what
+   actually reads as "instant/jerky" to the eye. */
+.framer-1qc6jxp,
+.framer-rpeq1k,
+.framer-1wmxoh7,
+.framer-kyrhj5,
+.framer-5bxj7e,
+.framer-83o7df,
+.framer-1g7zjxz,
+.framer-1m4e5l0,
+.framer-hdh28,
+.framer-17oiaro,
+.framer-j3y4v9,
+.framer-aeqsye,
+.framer-1bghcun,
+.framer-8rd5gv,
+.framer-1h2i7rx,
+.framer-ao1gjw,
+.framer-1rz942z,
+.framer-hu1z6q,
+.framer-1bcx0ft,
+.framer-13kov2f,
+.framer-6qftc7,
+.framer-1ond762 {
+  transition: top 0.25s ease, left 0.25s ease, right 0.25s ease, bottom 0.25s ease,
+    inset 0.25s ease, width 0.25s ease, height 0.25s ease;
+}
+
+/* Footer sits at `z-index:0` (Framer's own value — confirmed identical on
+   the live original) while <main> sits at `z-index:1` with rounded bottom
+   corners, and the footer itself is pulled up 200px via its own resting
+   `transform: translateY(-200px)` (also Framer's own value, verified live)
+   for a stacked-card look. Between the lower z-index and the negative
+   offset, the last ~200px of <main> paints *over* the first ~200px of the
+   footer — confirmed on the live original too via elementFromPoint, so
+   this is a pre-existing authoring bug, not a conversion artifact — and
+   the footer's own social-icon row happens to fall inside that band,
+   making it uninteractable (unhoverable/unclickable) over roughly its top
+   half. Nothing here is visually opaque in the overlap band on either
+   side, so lifting the footer above <main> fixes the dead zone with no
+   visible change. */
+footer {
+  z-index: 2 !important;
+}
+
+.app-form-status {
+  font-family: 'Geist', 'Geist Placeholder', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 8px 0 0;
+}
+.app-form-status:empty {
+  display: none;
+  margin: 0;
+}
+.app-form-status[data-state='success'] {
+  color: var(--token-36691d6b-fd51-40c3-90d4-8c2b90652b0a, rgb(170, 148, 255));
+}
+.app-form-status[data-state='error'] {
+  color: #e0524a;
+}
